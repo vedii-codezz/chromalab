@@ -27,12 +27,16 @@ describe("foundation routes", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "One color. An entire design language.",
     );
-    expect(
-      screen.getByRole("link", { name: /Enter the Studio/i }),
-    ).toHaveAttribute("href", "/studio");
-    expect(
-      screen.getByLabelText(/static palette illustration/i),
-    ).toBeInTheDocument();
+    // One in the hero, one closing the story.
+    const links = screen.getAllByRole("link", { name: /Enter the Studio/i });
+    expect(links).toHaveLength(2);
+    for (const link of links) expect(link).toHaveAttribute("href", "/studio");
+    const shades = within(
+      screen.getByRole("list", { name: "Blue hour shades" }),
+    ).getAllByRole("listitem");
+    expect(shades).toHaveLength(10);
+    for (const shade of shades)
+      expect(shade.textContent).toMatch(/#[A-F0-9]{6}/);
   });
   it("labels demonstrations and keeps future controls unavailable", () => {
     render(<Studio />);
