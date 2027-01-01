@@ -39,10 +39,7 @@ function StillHero() {
       preserveAspectRatio="none"
     >
       <defs>
-        <Dye
-          id="still-hero"
-          colors={[500, 700, 500, 300, 500, 600, 400, 700].map(shade)}
-        />
+        <Dye id="still-hero" colors={[600, 500, 500, 500, 600].map(shade)} />
         <Soften id="still-hero-soft" by={1.2} />
         <clipPath id="still-hero-clip">
           <path d={cloth} />
@@ -53,18 +50,28 @@ function StillHero() {
         <g filter="url(#still-hero-soft)">
           <path
             fill={shade(700)}
-            fillOpacity="0.5"
-            d="M112 0C82 30 52 66 30 110C62 76 88 44 118 14Z"
+            fillOpacity="0.65"
+            d="M114 -6C92 34 58 78 22 120L36 120C70 80 100 38 118 -4Z"
           />
           <path
             fill={shade(300)}
-            fillOpacity="0.45"
-            d="M114 6C96 44 78 76 66 110C90 80 106 48 118 26Z"
+            fillOpacity="0.6"
+            d="M116 -6C100 36 74 80 44 120L58 120C86 82 108 40 120 -4Z"
           />
           <path
             fill={shade(800)}
-            fillOpacity="0.35"
-            d="M116 12C110 48 100 80 96 110C108 82 116 52 120 30Z"
+            fillOpacity="0.45"
+            d="M118 -6C108 38 90 82 68 120L82 120C100 84 114 42 122 -4Z"
+          />
+          <path
+            fill={shade(300)}
+            fillOpacity="0.5"
+            d="M120 -6C114 40 104 82 90 120L100 120C112 84 120 42 124 -4Z"
+          />
+          <path
+            fill={shade(700)}
+            fillOpacity="0.5"
+            d="M122 -6C122 40 118 82 108 120L122 120C128 82 128 40 126 -4Z"
           />
         </g>
       </g>

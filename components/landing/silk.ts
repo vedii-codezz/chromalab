@@ -104,9 +104,8 @@ void main() {
   vOut = vec3(dot(out2, far(v) - hem(v)) > 0.0 ? -out2 : out2, 0.0);
   vec2 down = fall(c.xy);
   vFold = vec3(down, 0.0);
-  vec2 hung = c.xy - toBox(GATHER);
-  // Weave coordinates that fan with the folds: threads follow the hang of the cloth.
-  vCloth = vec2(atan(hung.y, hung.x) * uSize.y, length(hung));
+  // Evenly spaced threads, set along the average hang of the cloth.
+  vCloth = mat2(0.866, -0.5, 0.5, 0.866) * c.xy;
   vHem = c.w;
   vec4 world = modelMatrix * vec4(c.xyz, 1.0);
   vView = cameraPosition - world.xyz;
@@ -150,10 +149,10 @@ void main() {
 
   // Fine weave fixed to the cloth; fades out before it can shimmer.
   vec2 thread = vCloth * 6.2831853 / 3.5;
-  float fade = 1.0 - smoothstep(1.6, 2.8, max(fwidth(thread.x), fwidth(thread.y)));
+  float fade = 1.0 - smoothstep(2.7, 3.1, max(fwidth(thread.x), fwidth(thread.y)));
   float weave = 0.5 * (sin(thread.x) + sin(thread.y));
   float grain = fract(sin(dot(floor(vCloth * 2.0), vec2(12.9898, 78.233))) * 43758.5453);
-  gl_FragColor = vec4(color + fade * (0.022 * weave + 0.022 * (grain - 0.5)), 1.0);
+  gl_FragColor = vec4(color + fade * (0.016 * weave + 0.02 * (grain - 0.5)), 1.0);
 }
 `;
 
